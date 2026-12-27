@@ -1,6 +1,6 @@
 """
 Snowflake micro-batch writer for PySpark Structured Streaming.
-Uses the Snowflake Spark connector with merge-on-write for idempotent writes.
+Appends batches after within-batch deduplication. Replays need separate reconciliation.
 """
 
 import logging

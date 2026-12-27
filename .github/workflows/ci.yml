@@ -71,7 +71,7 @@ jobs:
 
       - name: Run tests with coverage
         run: |
-          pytest tests/ \
+          python -m pytest tests/ \
             -v \
             --cov=src \
             --cov-report=xml \
@@ -88,10 +88,10 @@ jobs:
 
       - name: Archive test results
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: coverage-${{ matrix.python-version }}
-          path: htmlcov/
+          path: coverage.xml
 
   security:
     name: Security Scan
@@ -109,7 +109,7 @@ jobs:
           output: 'trivy-results.sarif'
 
       - name: Upload results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v2
+        uses: github/codeql-action/upload-sarif@v3
         if: always()
         with:
           sarif_file: 'trivy-results.sarif'
